@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student JSON Data</title>
+</head>
+<body>
+  <p>Name: Govinda B.c</p>
+  <h2>Enter Details of 5 Students</h2>
+
+  <div id="inputArea">
+    <div>
+      <label>Name: <input type="text" id="name"></label><br>
+      <label>Age: <input type="number" id="age"></label><br>
+      <label>Grade: <input type="text" id="grade"></label><br>
+      <button onclick="addStudent()">Add Student</button>
+    </div>
+  </div>
+
+  <h3>JSON Data:</h3>
+  <pre id="jsonOutput"></pre>
+
+  <h3>Students with Grade A:</h3>
+  <p id="gradeA"></p>
+
+  <script>
+    let students = [];
+    const maxStudents = 5;
+
+    function addStudent() {
+      let name = document.getElementById("name").value.trim();
+      let age = document.getElementById("age").value.trim();
+      let grade = document.getElementById("grade").value.trim().toUpperCase();
+
+      if (!name || !age || !grade) {
+        alert("⚠️ Please fill all fields.");
+        return;
+      }
+
+      if (students.length >= maxStudents) {
+        alert("You already entered details of 5 students!");
+        return;
+      }
+
+      // Create student object
+      let student = {
+        name: name,
+        age: parseInt(age),
+        grade: grade
+      };
+
+      students.push(student);
+
+      // Show JSON data
+      document.getElementById("jsonOutput").textContent = JSON.stringify(students, null, 2);
+
+      // Show Grade A students
+      let gradeAStudents = students.filter(s => s.grade === "A").map(s => s.name);
+      document.getElementById("gradeA").textContent = gradeAStudents.join(", ") || "None";
+
+      // Clear input fields
+      document.getElementById("name").value = "";
+      document.getElementById("age").value = "";
+      document.getElementById("grade").value = "";
+    }
+  </script>
+</body>
+</html>

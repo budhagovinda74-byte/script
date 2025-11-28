@@ -1,0 +1,46 @@
+
+<html>
+<head>
+  <title>Date Example</title>
+</head>
+<body>
+  <h2 id="output"></h2>
+  <p>Name: Govinda B.c</p>
+  <noscript>
+    <p style="color:red;">Error Message: JavaScript is disabled in your browser.</p>
+  </noscript>
+
+  <script>
+    try {
+      // Create Date object
+      let now = new Date();
+
+      // Arrays for day and month names
+      const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const months = ["January", "February", "March", "April", "May", "June", 
+                      "July", "August", "September", "October", "November", "December"];
+
+      // Extract information
+      let year = now.getFullYear();
+      let month = months[now.getMonth()];
+      let day = days[now.getDay()];
+      let date = now.getDate();
+      let hour = now.getHours();
+      let minutes = now.getMinutes();
+
+      // Add leading zero to minutes if < 10
+      if (minutes < 10) {
+        minutes = "0" + minutes;
+      }
+
+      // Format the string
+      let formattedDate = `Today is ${day}, ${month} ${date}, ${year} ${hour}:${minutes}`;
+
+      // Display result
+      document.getElementById("output").innerText = formattedDate;
+    } catch (error) {
+      document.getElementById("output").innerText = "Error Message";
+    }
+  </script>
+</body>
+</html>

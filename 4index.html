@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>To-Do List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    input, button {
+      padding: 5px;
+      margin: 5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background: #f4f4f4;
+    }
+    button {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <p>Name: Govinda B.c</p>
+  <h2>Simple To-Do List</h2>
+
+  <input type="text" id="taskInput" placeholder="Enter a new task">
+  <button onclick="addTask()">Add Task</button>
+
+  <table id="taskTable">
+    <thead>
+      <tr>
+        <th>S.N.</th>
+        <th>To Do</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Tasks will appear here -->
+    </tbody>
+  </table>
+
+  <script>
+    let tasks = [];
+
+    function addTask() {
+      let task = document.getElementById("taskInput").value.trim();
+      if (task === "") {
+        alert("⚠️ Please enter a task.");
+        return;
+      }
+      tasks.push(task);
+      document.getElementById("taskInput").value = "";
+      displayTasks();
+    }
+
+    function displayTasks() {
+      let tbody = document.querySelector("#taskTable tbody");
+      tbody.innerHTML = "";
+
+      tasks.forEach((task, index) => {
+        let row = `<tr>
+          <td>${index + 1}</td>
+          <td>${task}</td>
+          <td>
+            <button onclick="removeTask(${index})">Remove</button>
+            <button onclick="updateTask(${index})">Update</button>
+          </td>
+        </tr>`;
+        tbody.innerHTML += row;
+      });
+    }
+
+    function removeTask(index) {
+      tasks.splice(index, 1);
+      displayTasks();
+    }
+
+    function updateTask(index) {
+      let newTask = prompt("Update the task:", tasks[index]);
+      if (newTask !== null && newTask.trim() !== "") {
+        tasks[index] = newTask.trim();
+        displayTasks();
+      }
+    }
+  </script>
+</body>
+</html>

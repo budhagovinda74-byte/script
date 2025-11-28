@@ -1,0 +1,69 @@
+
+<html>
+<head>
+<title>Show and Hide Example</title>
+<!-- jQuery CDN -->
+ <script src="script.js"></script>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 10px;
+  }
+  #myDiv {
+    width: 300px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: lightblue;
+    border-radius: 11px;
+  }
+  button {
+    margin: 5px;
+    padding: 10px 20px;
+    background:green;
+    border-radius: 76px;
+    border-style: none;
+  }
+  .con{
+    width: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: rgb(136, 41, 177);
+    border-radius: 11px;
+  }
+</style>
+<script>
+  // Document Ready Event
+  $(document).ready(function() {
+    // Show button click event
+    $("#showBtn").click(function() {
+      $("#myDiv").show(2000);
+    });
+    // Hide button click event
+    $("#hideBtn").click(function() {
+      $("#myDiv").hide(2000);
+    });
+  });
+</script>
+</head>
+<body>
+  <p>Name: Govinda B.c</p>
+  <p> jQuery show/Hide example </p>
+     <div class="con">
+  <div id="myDiv">
+    <p>this is a simple text inner the div element</p>
+    <p>this is a simple text inner the div element</p>
+    <p>this is a simple text inner the div element</p>
+    <p>this is a simple text inner the div element</p>
+    <p>this is a simple text inner the div element</p>
+    <p>this is a simple text inner the div element</p>
+    <p>this is a simple text inner the div element</p>
+    <p>this is a simple text inner the div element</p>
+    <p>this is a simple text inner the div element</p>
+    <p>this is a simple text inner the div element</p>
+  </div>
+  <button id="showBtn">Show</button>
+  <button id="hideBtn">Hide</button>
+</div>
+</body>
+</html>

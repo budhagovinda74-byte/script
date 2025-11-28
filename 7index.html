@@ -1,0 +1,124 @@
+<html >
+<head>
+<title> jQuery Calculator</title>
+<script src="script.js"></script>
+
+<style>
+    body {
+        font-family: Arial;
+        background: #f3f3f3;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+
+    .calculator {
+        width: 300px;
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    #display {
+        width: 99%;
+        height: 70px;
+        font-size: 28px;
+        text-align: right;
+        padding: 10px;
+        border: none;
+        background: #e9e9e9;
+        margin-bottom: 15px;
+        border-radius: 8px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    button {
+        height: 65px;
+        font-size: 24px;
+        border: none;
+        border-radius: 10px;
+        background: #007bff;
+        color: white;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #0056b3;
+    }
+
+    .op {
+        background: #ff9800;
+    }
+</style>
+</head>
+
+<body><div class="name">
+</div>
+<div class="calculator">
+
+    <input type="text" id="display" disabled placeholder="00000000000000000">
+
+    <div class="grid">
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button class="op">/</button>
+
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button class="op">*</button>
+
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button class="op">-</button>
+
+        <button>0</button>
+        <button>C</button>
+        <button class="op">+</button>
+        <button class="op">=</button>
+    </div>
+
+</div>
+
+<script>
+$(document).ready(function(){
+
+    let dis = $("#display");
+
+    $("button").not(".op").click(function(){
+        let val = $(this).text();
+        if(val === "C"){
+            dis.val("");
+        } else {
+            dis.val(dis.val() + val);
+        }
+    });
+
+    $(".op").click(function(){
+        let op = $(this).text();
+        if(op === "="){
+            try {
+                dis.val(eval(dis.val()));
+            } catch {
+                dis.val("Error");
+            }
+        } else {
+            dis.val(dis.val() + op);
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Age Calculator</title>
+</head>
+<body>
+  <p>Name: Govinda B.c</p>
+  <h2>Age Calculator</h2>
+  
+  <label for="dob">Enter your Date of Birth:</label>
+  <input type="date" id="dob">
+  <button onclick="calculateAge()">Check Age</button>
+
+  <h3 id="result"></h3>
+
+  <script>
+    function calculateAge() {
+      let dobInput = document.getElementById("dob").value;
+      if (!dobInput) {
+        document.getElementById("result").innerText = "⚠️ Please enter your date of birth.";
+        return;
+      }
+
+      let dob = new Date(dobInput);
+      let today = new Date();
+
+      // Calculate age
+      let age = today.getFullYear() - dob.getFullYear();
+      let monthDiff = today.getMonth() - dob.getMonth();
+      let dayDiff = today.getDate() - dob.getDate();
+
+      // Adjust if birthday hasn't occurred yet this year
+      if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+        age--;
+      }
+
+      // Control structure to determine category
+      let message = "";
+      if (age < 18) {
+        message = `You are ${age} years old. You are a Minor.`;
+      } else if (age >= 18 && age < 60) {
+        message = `You are ${age} years old. You are an Adult.`;
+      } else {
+        message = `You are ${age} years old. You are a Senior Citizen.`;
+      }
+
+      document.getElementById("result").innerText = message;
+    }
+  </script>
+</body>
+</html>
